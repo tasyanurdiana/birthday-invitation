@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Invitation</title>
+<style>
+  body {
+    margin:0; padding:0;
+    font-family: 'Poppins', sans-serif;
+    background: url("https://i.pinimg.com/originals/76/14/65/761465fc1ac5b0c46ed50fe10aa91e38.jpg") no-repeat center center/cover;
+    display:flex; justify-content:center; align-items:center;
+    height:100vh; overflow:hidden;
+  }
+
+  .envelope {
+    width: 200px; height: 120px;
+    position:absolute; cursor:pointer;
+    border-radius:8px; box-shadow:0 4px 15px rgba(0,0,0,0.3);
+    background: url("https://i.pinimg.com/1200x/45/fe/ca/45fecab942f50641a08fb1b3de16465d.jpg") no-repeat center/contain;
+    background-size: contain;
+    z-index:3; transition: transform 0.3s ease;
+  }
+  .envelope:hover { transform: scale(1.05); }
+
+  #teasing {
+    position:absolute; top:10%; left:50%; transform:translateX(-50%);
+    background: rgba(255,255,255,0.85);
+    padding:10px 20px; border-radius:12px;
+    font-weight:bold; color:#e74c3c;
+    opacity:0; transition: opacity 0.5s ease;
+    z-index:5;
+  }
+
+  #paper {
+    width:320px; height:400px;
+    background: rgba(255,255,255,0.95);
+    border-radius:12px; box-shadow:0 8px 20px rgba(0,0,0,0.4);
+    position:absolute; top:50%; left:50%;
+    transform:translate(-50%,-50%) scale(0); opacity:0;
+    z-index:2; text-align:center; cursor:pointer; padding:20px;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+  }
+  #paper.show { transform:translate(-50%,-50%) scale(1); opacity:1; }
+
+  #card {
+    position:absolute; top:50%; left:50%;
+    width:450px; background: rgba(173,216,230,0.85);
+    padding:24px; border-radius:16px; text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,0.4);
+    transform: translate(-50%,-50%) scale(0.8); opacity:0;
+    transition: transform 0.5s ease, opacity 0.5s ease; z-index:1;
+  }
+  #card.show { animation: cardPop 0.6s ease forwards; }
+  #card img { max-width:200px; border-radius:12px; margin-bottom:16px; }
+  #card h1 { font-size:24px; color:#2c3e50; margin-bottom:10px; }
+  #card p { margin:6px 0; color:#444; line-height:1.5; }
+  #card .footer { margin-top:15px; font-style:italic; color:#e74c3c; font-weight:bold; }
+
+  .details { margin-top:10px; background: rgba(135,206,250,0.3); padding:10px; border-radius:8px; text-align:left;}
+  .details div { display:flex; justify-content:space-between; margin-bottom:5px; }
+
+  @keyframes cardPop {
+    0% { transform: translate(-50%, 60%) scale(0.8); opacity:0; }
+    100% { transform: translate(-50%, -50%) scale(1); opacity:1; }
+  }
+</style>
+</head>
+<body>
+
+<div id="teasing"></div>
+
+<!-- 8 Amplop -->
+<div class="envelope" id="env1" style="top:10%; left:10%;"></div>
+<div class="envelope" id="env2" style="top:10%; right:10%; display:none;"></div>
+<div class="envelope" id="env3" style="bottom:10%; left:15%; display:none;"></div>
+<div class="envelope" id="env4" style="bottom:15%; right:10%; display:none;"></div>
+<div class="envelope" id="env5" style="top:40%; left:5%; display:none;"></div>
+<div class="envelope" id="env6" style="top:35%; right:5%; display:none;"></div>
+<div class="envelope" id="env7" style="bottom:30%; left:40%; display:none;"></div>
+<div class="envelope" id="env8" style="bottom:20%; right:40%; display:none;"></div>
+
+<!-- Kertas -->
+<div id="paper">📄 Click me</div>
+
+<!-- Card -->
+<div id="card">
+  <img src="helo.gif" alt="Your Love">
+  <h1>Birthday Invitation</h1>
+  <p><strong>Happy 22nd Birthday, My Love ❤️</strong></p>
+  <p>“Sayangkuu cintakuu, mungkin aku sedikit telat, tapi aku ngga mau ketinggalan rayain hari spesialmu bareng aku. Meski cuma lewat layar, yang terpenting buatku adalah bisa ada di momen ini bersama kamu ✨”</p>
+
+  <div class="details">
+    <div><span><strong>Hari/Tanggal:</strong></span><span>Kamis, 21 Agustus 2025</span></div>
+    <div><span><strong>Jam:</strong></span><span>20:30 (JST)</span></div>
+    <div><span><strong>Tempat:</strong></span><span>Video Call</span></div>
+  </div>
+
+  <p style="font-style:italic; color:#16a085; margin-top:10px;">
+    Aku tunggu ketersediaan kamu buat rayain bareng aku ya 💕
+  </p>
+  <p class="footer">With all my love 💌, Your Love</p>
+</div>
+
+<!-- Audio -->
+<audio id="music" src="happy.mp3" autoplay></audio>
+
+<script>
+  const envelopes = [
+    document.getElementById("env1"),
+    document.getElementById("env2"),
+    document.getElementById("env3"),
+    document.getElementById("env4"),
+    document.getElementById("env5"),
+    document.getElementById("env6"),
+    document.getElementById("env7"),
+    document.getElementById("env8")
+  ];
+  const teasing = document.getElementById("teasing");
+  const paper = document.getElementById("paper");
+  const card = document.getElementById("card");
+  const music = document.getElementById("music");
+
+  const messages = [
+    "Hehe, masih ada nih 😏",
+    "Kok cepet banget kliknya? 😎",
+    "Amplop ini cuma buat kamu aja! 😜",
+    "Masih semangat kan? 🤪",
+    "Ups, jangan keburu senyum 😁",
+    "Hampir selesai nih 😏",
+    "Amplop terakhir sebentar lagi! 🎉"
+  ];
+
+  envelopes.forEach((env, index) => {
+    env.addEventListener("click", () => {
+      env.style.display="none";
+
+      // show teasing for first 7 amplop
+      if(index < messages.length){
+        teasing.textContent = messages[index];
+        teasing.style.opacity = "1";
+        setTimeout(()=>{ teasing.style.opacity = "0"; }, 1500);
+      }
+
+      if(index+1 < envelopes.length){
+        envelopes[index+1].style.display="block";
+      } else {
+        paper.classList.add("show");
+      }
+
+      if(index===0) music.play();
+    });
+  });
+
+  paper.addEventListener("click", () => {
+    card.classList.add("show");
+    paper.style.display="none";
+  });
+
+  card.addEventListener("click", () => { card.style.display="none"; });
+</script>
+
+</body>
+</html>
